@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard SXSW 2026 - Proimagem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #585852 0%, #94948b 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            border-color: #fdb913;
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: #fdb913;
+            color: white;
+            border-color: #fdb913;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #fdb913;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #856404;
+        }
+
+        .alert-text {
+            color: #856404;
+            font-size: 0.95rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #585852;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .metric-subtext {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fdb913 0%, #ffa500 100%);
+            transition: width 0.5s ease;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #585852;
+        }
+
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .pie-slice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 50% 0%);
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .bar-chart {
+            margin-top: 20px;
+        }
+
+        .bar-group {
+            margin-bottom: 16px;
+        }
+
+        .bar-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .bars {
+            display: flex;
+            gap: 8px;
+            height: 40px;
+        }
+
+        .bar {
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+        }
+
+        .calendar {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .legend-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            border-color: #fdb913;
+            background: #fff9e6;
+        }
+
+        .calendar-day.has-tasks {
+            background: #fef5e0;
+            border-color: #fdb913;
+        }
+
+        .calendar-day.past {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        .calendar-day.today {
+            background: #585852;
+            color: white;
+            font-weight: 700;
+            border-color: #585852;
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .task-dots {
+            display: flex;
+            gap: 3px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .task-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fdb913;
+        }
+
+        .calendar-day.today .task-dot {
+            background: white;
+        }
+
+        .task-details {
+            margin-bottom: 24px;
+            padding: 20px;
+            background: #fff9e6;
+            border-radius: 8px;
+            border-left: 4px solid #fdb913;
+            display: none;
+        }
+
+        .task-details.show {
+            display: block;
+        }
+
+        .task-details h3 {
+            margin-bottom: 12px;
+            color: #585852;
+        }
+
+        .task-details ul {
+            list-style: none;
+        }
+
+        .task-details li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .task-details li:last-child {
+            border-bottom: none;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #94948b 0%, #585852 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-title {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #585852;
+        }
+
+        .caption-section {
+            margin-top: 16px;
+        }
+
+        .caption-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .caption-text {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .copy-btn {
+            background: #fdb913;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #e5a710;
+            transform: translateY(-1px);
+        }
+
+        .download-btn {
+            width: 100%;
+            background: #585852;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background: #3d3d39;
+        }
+
+        .resources-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .resource-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .resource-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .resource-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #585852;
+        }
+
+        .resource-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .view-btn {
+            background: #fdb913;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .view-btn:hover {
+            background: #e5a710;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .color-box {
+            padding: 24px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+
+        .typography-box {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                gap: 4px;
+            }
+
+            .calendar-day {
+                padding: 4px;
+                font-size: 0.85rem;
+            }
+
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+        .post-list-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-left: 4px solid #ccc;
+            overflow: hidden;
+        }
+        
+        .post-list-item.pronto {
+            border-left-color: #4caf50;
+        }
+        
+        .post-list-item.producao {
+            border-left-color: #ff9800;
+        }
+        
+        .post-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #fafafa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .post-list-body {
+            padding: 20px;
+        }
+        
+        .post-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        
+        .post-tag-small {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .legenda-box {
+            background: #f5f5f5;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #555;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-linkedin {
+            background: #0077b5;
+            color: white;
+        }
+        
+        .btn-linkedin:hover {
+            background: #005885;
+            transform: translateY(-1px);
+        }
+        
+        .btn-instagram {
+            background: #e4405f;
+            color: white;
+        }
+        
+        .btn-instagram:hover {
+            background: #c92d4a;
+            transform: translateY(-1px);
+        }
+        
+        .btn-copiar {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-copiar:hover {
+            background: #388e3c;
+            transform: translateY(-1px);
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4caf50;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .toast.show {
+            display: flex;
+        }
+
+    
+        /* Sistema de Modais e Edição */
+        .btn-add {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .btn-add:hover {
+            background: #388e3c;
+            transform: translateY(-1px);
+        }
+        
+        .btn-edit {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-edit:hover {
+            background: #1976d2;
+        }
+        
+        .btn-delete {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-delete:hover {
+            background: #c62828;
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #585852;
+            font-family: 'Roboto Slab', serif;
+        }
+        
+        .modal-form-group {
+            margin-bottom: 16px;
+        }
+        
+        .modal-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .modal-input,
+        .modal-select,
+        .modal-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.2s;
+        }
+        
+        .modal-input:focus,
+        .modal-select:focus,
+        .modal-textarea:focus {
+            outline: none;
+            border-color: #fdb913;
+        }
+        
+        .modal-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: flex-end;
+        }
+        
+        .btn-cancel {
+            background: #f5f5f5;
+            color: #666;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+        
+        .btn-save {
+            background: #fdb913;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-save:hover {
+            background: #e5a710;
+        }
+        
+        .item-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .item-card {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #fdb913;
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        
+        .item-details {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .checkbox-tarefa {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        
+        .btn-export {
+            background: #9c27b0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .btn-export:hover {
+            background: #7b1fa2;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h1>Dashboard SXSW 2026</h1>
+                <p>Projeto Proimagem - Acompanhamento e Métricas</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn-export" onclick="exportarDados()">📥 Exportar</button>
+                <button class="btn-export" onclick="importarDados()">📤 Importar</button>
+            </div>
+        </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('home')">📊 Overview</div>
+            <div class="tab" onclick="switchTab('cronograma')">📅 Cronograma</div>
+            <div class="tab" onclick="switchTab('conteudos')">🎨 Conteúdos</div>
+            <div class="tab" onclick="switchTab('estrategia')">🎯 Estratégia Comercial</div>
+            <div class="tab" onclick="switchTab('recursos')">📁 Recursos</div>
+        </div>
+
+        <!-- TAB: HOME -->
+        <div id="home" class="tab-content active">
+            <div class="alert">
+                <div class="alert-title">⚠️ Atenção: Janela Crítica de Execução</div>
+                <div class="alert-text">
+                    Restam apenas <strong id="diasFechamentoAlert">—</strong> até <strong>28 de Fevereiro</strong> para fechar projetos grandes. 
+                    Evento acontece em <strong>12-18 de Março 2026</strong> (<span id="diasEventoAlert">—</span>).
+                </div>
+            </div>
+
+            <!-- Linha 1: Datas -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                <div style="background: white; padding: 16px 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 12px;">
+                    <div style="font-size: 2rem;">📅</div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Fechamento Projetos</div>
+                        <div id="diasFechamento" style="font-size: 1.5rem; font-weight: 700; color: #f44336;">—</div>
+                        <div style="font-size: 0.8rem; color: #999;">até 28 de Fevereiro</div>
+                    </div>
+                </div>
+                <div style="background: white; padding: 16px 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 12px;">
+                    <div style="font-size: 2rem;">🎪</div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Evento SXSW</div>
+                        <div id="diasEvento" style="font-size: 1.5rem; font-weight: 700; color: #585852;">—</div>
+                        <div style="font-size: 0.8rem; color: #999;">12-18 de Março 2026</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha 2: Métricas Principais -->
+            <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 20px;">
+                <div class="metric-card" style="background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%); border-left: 4px solid #fdb913;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="metric-label" style="color: #fdb913;">⭐ Meta Principal</div>
+                    <button class="btn-add" onclick="abrirModal('projeto')">+</button>
+                </div>
+                    <div style="font-size: 0.9rem; margin-bottom: 8px; color: #666;">Projetos Grandes</div>
+                    <div class="metric-value" style="color: #fdb913;">0/2</div>
+                    <div class="metric-subtext">Objetivo: fechar 1-2 até 28/02</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                <div class="item-list" id="listaProjetos" style="margin-top: 12px;"></div>
+                </div>
+
+                <div class="metric-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="metric-label">Leads Qualificados</div>
+                    <button class="btn-add" onclick="abrirModal('lead')">+</button>
+                </div>
+                    <div class="metric-value"><span id="countLeads">0</span></div>
+                <div class="item-list" id="listaLeads" style="margin-top: 12px;"></div>
+                    <div class="metric-subtext">Prospects em negociação</div>
+                </div>
+
+                <div class="metric-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="metric-label">Packs Vendidos</div>
+                    <button class="btn-add" onclick="abrirModal('pack')">+</button>
+                </div>
+                    <div class="metric-value"><span id="countPacks">0</span></div>
+                    <div class="metric-subtext">Total de pacotes fechados</div>
+                <div class="item-list" id="listaPacks" style="margin-top: 12px;"></div>
+                </div>
+            </div>
+
+            <!-- Linha 3: Posts com Gráficos -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div class="chart-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 class="chart-title" style="margin: 0;">💼 LinkedIn Performance</h3>
+                    <button class="btn-add" onclick="abrirModal('linkedin')">+</button>
+                </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <div class="metric-value" style="font-size: 3rem; color: #0077b5;" id="linkedinPosts">0</div>
+                        <div style="color: #666; margin-top: -8px;">Posts Publicados</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;">
+                        <div style="text-align: center; padding: 16px; background: #f0f8ff; border-radius: 8px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #0077b5;" id="linkedinEngajamentos">0</div>
+                            <div style="font-size: 0.85rem; color: #666;">Engajamentos</div>
+                        </div>
+                        <div style="text-align: center; padding: 16px; background: #f0f8ff; border-radius: 8px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #0077b5;" id="linkedinAlcance">0</div>
+                            <div style="font-size: 0.85rem; color: #666;">Alcance</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; padding: 12px; background: #f5f5f5; border-radius: 6px; text-align: center;">
+                        <strong>Taxa de Engajamento:</strong> <span style="color: #0077b5; font-size: 1.1rem; font-weight: 700;" id="linkedinTaxa">0%</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 class="chart-title" style="margin: 0;">📱 Instagram Performance</h3>
+                    <button class="btn-add" onclick="abrirModal('instagram')">+</button>
+                </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <div class="metric-value" style="font-size: 3rem; color: #e4405f;" id="instagramPosts">0</div>
+                        <div style="color: #666; margin-top: -8px;">Posts Publicados</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;">
+                        <div style="text-align: center; padding: 16px; background: #fff5f7; border-radius: 8px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #e4405f;" id="instagramEngajamentos">0</div>
+                            <div style="font-size: 0.85rem; color: #666;">Engajamentos</div>
+                        </div>
+                        <div style="text-align: center; padding: 16px; background: #fff5f7; border-radius: 8px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #e4405f;" id="instagramAlcance">0</div>
+                            <div style="font-size: 0.85rem; color: #666;">Alcance</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; padding: 12px; background: #f5f5f5; border-radius: 6px; text-align: center;">
+                        <strong>Taxa de Engajamento:</strong> <span style="color: #e4405f; font-size: 1.1rem; font-weight: 700;" id="instagramTaxa">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 class="chart-title" style="margin: 0;">Distribuição de Horas (até 28/02)</h3>
+                    <button class="btn-add" onclick="abrirModal('hora')">+</button>
+                </div>
+                    <div style="text-align: center; padding: 20px 0; position: relative;">
+                        <svg width="200" height="200" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="#94948b" stroke-width="28"/>
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="#fdb913" stroke-width="28"
+                                    stroke-dasharray="294 146"
+                                    stroke-linecap="round"
+                                    transform="rotate(-90 100 100)"/>
+                            <circle cx="100" cy="100" r="55" fill="white"/>
+                            <text x="100" y="89" text-anchor="middle" font-size="26" font-weight="bold" fill="#585852" font-family="Roboto Slab, serif">5h20</text>
+                            <text x="100" y="108" text-anchor="middle" font-size="12" fill="#94948b" font-family="Roboto, sans-serif">disponíveis</text>
+                            <text x="100" y="124" text-anchor="middle" font-size="11" fill="#fdb913" font-family="Roboto, sans-serif">10h40 utilizadas</text>
+                        </svg>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #fdb913; border-radius: 50%;"></div>
+                            <span>Usadas: 10h40 (67%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #94948b; border-radius: 50%;"></div>
+                            <span>Disponíveis: 5h20 (33%)</span>
+                        </div>
+                    </div>
+
+                    <!-- Botão de detalhamento -->
+                    <div style="text-align: center; margin-top: 16px; position: relative;">
+                        <button onclick="toggleDetalhamento()" style="background: white; border: 2px solid #fdb913; color: #585852; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;">
+                            🕐 Ver detalhamento de horas
+                        </button>
+
+                        <div id="detalhamentoHoras" style="display: none; margin-top: 12px; background: #fffbf0; border: 2px solid #fdb913; border-radius: 12px; padding: 16px; text-align: left; box-shadow: 0 4px 16px rgba(253,185,19,0.2);">
+                            <div style="font-weight: 700; color: #585852; margin-bottom: 12px; font-family: 'Roboto Slab', serif;">📋 Horas utilizadas por atividade</div>
+                            <div style="display: grid; gap: 8px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; border-left: 3px solid #2196f3;">
+                                    <span style="font-size: 0.9rem;">Reunião Inicial</span>
+                                    <span style="font-weight: 700; color: #2196f3;">1h</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; border-left: 3px solid #9c27b0;">
+                                    <span style="font-size: 0.9rem;">Organização das informações</span>
+                                    <span style="font-weight: 700; color: #9c27b0;">3h</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; border-left: 3px solid #4caf50;">
+                                    <span style="font-size: 0.9rem;">Criação do Post A</span>
+                                    <span style="font-weight: 700; color: #4caf50;">3h50</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; border-left: 3px solid #ff9800;">
+                                    <span style="font-size: 0.9rem;">Estratégia comercial</span>
+                                    <span style="font-weight: 700; color: #ff9800;">2h50</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f5f5f5; border-radius: 8px; border-top: 2px solid #e0e0e0; margin-top: 4px;">
+                                    <span style="font-size: 0.9rem; font-weight: 700; color: #585852;">Total utilizado</span>
+                                    <span style="font-weight: 800; color: #fdb913; font-size: 1.05rem;">10h40 / 16h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">Progresso do Projeto</h3>
+                    <div style="font-size: 0.8rem; color: #999; margin-bottom: 16px;">Baseado em tarefas concluídas por semana</div>
+                    <div class="bar-chart">
+                        <div class="bar-group">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                <div class="bar-label">Semana 1 (13–19 fev)</div>
+                                <span style="font-size: 0.85rem; color: #4caf50; font-weight: 600;">5/6 tarefas ✓</span>
+                            </div>
+                            <div style="height: 14px; background: #e0e0e0; border-radius: 8px; overflow: hidden; margin-bottom: 4px;">
+                                <div style="height: 100%; width: 83%; background: linear-gradient(90deg, #4caf50, #66bb6a); border-radius: 8px; transition: width 0.5s;"></div>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888;">83% concluído</div>
+                        </div>
+                        <div class="bar-group" style="margin-top: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                <div class="bar-label">Semana 2 (20–26 fev)</div>
+                                <span style="font-size: 0.85rem; color: #999; font-weight: 600;">0/6 tarefas</span>
+                            </div>
+                            <div style="height: 14px; background: #e0e0e0; border-radius: 8px; overflow: hidden; margin-bottom: 4px;">
+                                <div style="height: 100%; width: 0%; background: linear-gradient(90deg, #fdb913, #ffa726); border-radius: 8px;"></div>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888;">Aguardando</div>
+                        </div>
+                        <div class="bar-group" style="margin-top: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                <div class="bar-label">Fechamento (27–28 fev)</div>
+                                <span style="font-size: 0.85rem; color: #999; font-weight: 600;">0/2 tarefas</span>
+                            </div>
+                            <div style="height: 14px; background: #e0e0e0; border-radius: 8px; overflow: hidden; margin-bottom: 4px;">
+                                <div style="height: 100%; width: 0%; background: linear-gradient(90deg, #f44336, #ef5350); border-radius: 8px;"></div>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888;">Aguardando</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 12px; background: #f9f9f9; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 0.9rem; color: #666;">Total geral</span>
+                        <span style="font-size: 1.2rem; font-weight: 700; color: #585852;">5/14 tarefas</span>
+                        <span style="font-size: 1.1rem; font-weight: 700; color: #4caf50;">36%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container" style="margin-top: 24px;">
+                <h3 class="chart-title">✅ Do's and Don'ts - Guia Rápido</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 16px;">
+                    <div style="padding: 16px; background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 6px;">
+                        <strong style="color: #2e7d32; display: block; margin-bottom: 12px;">✅ SEMPRE FAZER:</strong>
+                        <ul style="margin: 0; padding-left: 20px; color: #1b5e20;">
+                            <li>Focar em LinkedIn como canal principal</li>
+                            <li>Usar perfil pessoal da Ju + página do grupo</li>
+                            <li>Escrever "SXSW" ou "South by Southwest" por extenso</li>
+                            <li>Mencionar Casa São Paulo (hub brasileiro)</li>
+                            <li>Adaptar linguagem ao "nerd corporativo"</li>
+                        </ul>
+                    </div>
+                    <div style="padding: 16px; background: #ffebee; border-left: 4px solid #f44336; border-radius: 6px;">
+                        <strong style="color: #c62828; display: block; margin-bottom: 12px;">❌ NUNCA FAZER:</strong>
+                        <ul style="margin: 0; padding-left: 20px; color: #b71c1c;">
+                            <li><strong>Usar o logo da SXSW</strong></li>
+                            <li>Formato muito institucional/propagandístico</li>
+                            <li>Dar impressão de ser fornecedor oficial</li>
+                            <li>Focar vendas no Instagram</li>
+                            <li>Usar materiais datados (ano passado)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: CRONOGRAMA -->
+        <div id="cronograma" class="tab-content">
+            <div class="calendar">
+                <div id="taskDetailsTop" class="task-details"></div>
+                
+                <div class="calendar-header">
+                    <h2 style="color: #585852">Fevereiro 2026</h2>
+                    <div class="calendar-legend">
+                        <span id="hojeBadge" class="legend-badge" style="background: #585852; color: white;">Hoje</span>
+                        <span class="legend-badge" style="background: #4caf50; color: white;">✓ Completo</span>
+                        <span class="legend-badge" style="background: #f5f5f5; color: #999; border: 1px solid #ddd;">Fim de semana</span>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">Dom</div>
+                    <div class="calendar-day-header">Seg</div>
+                    <div class="calendar-day-header">Ter</div>
+                    <div class="calendar-day-header">Qua</div>
+                    <div class="calendar-day-header">Qui</div>
+                    <div class="calendar-day-header">Sex</div>
+                    <div class="calendar-day-header">Sáb</div>
+
+                    <!-- Semana 1: 1-7 fev -->
+                    <div class="calendar-day past" style="background: #fafafa; border-color: #e0e0e0;">
+                        <div class="day-number">1</div>
+                    </div>
+                    <div class="calendar-day past"><div class="day-number">2</div></div>
+                    <div class="calendar-day past"><div class="day-number">3</div></div>
+                    <div class="calendar-day past"><div class="day-number">4</div></div>
+                    <div class="calendar-day past"><div class="day-number">5</div></div>
+                    <div class="calendar-day past"><div class="day-number">6</div></div>
+                    <div class="calendar-day past" style="background: #fafafa; border-color: #e0e0e0;">
+                        <div class="day-number">7</div>
+                    </div>
+
+                    <!-- Semana 2: 8-14 fev -->
+                    <div class="calendar-day past" style="background: #fafafa; border-color: #e0e0e0;">
+                        <div class="day-number">8</div>
+                    </div>
+                    <div class="calendar-day past"><div class="day-number">9</div></div>
+                    <div class="calendar-day past"><div class="day-number">10</div></div>
+                    <div class="calendar-day past"><div class="day-number">11</div></div>
+                    <div class="calendar-day past"><div class="day-number">12</div></div>
+                    <div class="calendar-day has-tasks cal-day" data-day="13" onclick="showTasks(13)">
+                        <div class="day-number">13</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #2196f3"></div>
+                            <div class="task-dot" style="background: #2196f3"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="14" style="background: #fafafa; border-color: #e0e0e0;" onclick="showTasks(14)">
+                        <div class="day-number">14</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #2196f3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Semana 3: 15-21 fev -->
+                    <div class="calendar-day cal-day" data-day="15" style="background: #fafafa; border-color: #e0e0e0;">
+                        <div class="day-number">15</div>
+                    </div>
+                    <div class="calendar-day past"><div class="day-number">16</div></div>
+                    <div class="calendar-day has-tasks cal-day" data-day="17" onclick="showTasks(17)">
+                        <div class="day-number">17</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="18" onclick="showTasks(18)">
+                        <div class="day-number">18</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="19" onclick="showTasks(19)">
+                        <div class="day-number">19</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="20" onclick="showTasks(20)">
+                        <div class="day-number">20</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                            <div class="task-dot" style="background: #ff9800"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day cal-day" data-day="21" style="background: #fafafa; border-color: #e0e0e0;">
+                        <div class="day-number">21</div>
+                    </div>
+
+                    <!-- Semana 4: 22-28 fev -->
+                    <div class="calendar-day cal-day" data-day="22" style="background: #fafafa; border-color: #e0e0e0;">
+                        <div class="day-number">22</div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="23" onclick="showTasks(23)">
+                        <div class="day-number">23</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="24" onclick="showTasks(24)">
+                        <div class="day-number">24</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="25" onclick="showTasks(25)">
+                        <div class="day-number">25</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="26" onclick="showTasks(26)">
+                        <div class="day-number">26</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #9c27b0"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks cal-day" data-day="27" onclick="showTasks(27)">
+                        <div class="day-number">27</div>
+                        <div class="task-dots">
+                            <div class="task-dot" style="background: #f44336"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day has-tasks" onclick="showTasks(28)" style="background: #f44336; border-color: #c62828; cursor: pointer;">
+                        <div class="day-number" style="color: white; font-weight: 900;">28</div>
+                        <div style="font-size: 0.6rem; font-weight: 800; color: white; letter-spacing: 0.5px; margin-top: 2px; line-height: 1.2;">DEAD<br>LINE</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 16px; background: white; border-radius: 8px; border: 2px solid #e0e0e0;">
+                    <strong style="display: block; margin-bottom: 12px; color: #585852;">Legenda de Categorias:</strong>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 16px; height: 16px; background: #2196f3; border-radius: 3px;"></div>
+                            <span>Estruturação & Setup</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 16px; height: 16px; background: #9c27b0; border-radius: 3px;"></div>
+                            <span>Criação de Conteúdo</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 16px; height: 16px; background: #ff9800; border-radius: 3px;"></div>
+                            <span>Vendas & Prospecção</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 16px; height: 16px; background: #f44336; border-radius: 3px;"></div>
+                            <span>Crítico / Deadline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: CONTEÚDOS -->
+        <div id="conteudos" class="tab-content">
+            <div style="background: #e3f2fd; border-left: 4px solid #2196f3; padding: 16px; border-radius: 6px; margin-bottom: 24px;">
+                <div style="font-weight: 600; margin-bottom: 6px; color: #1565c0;">📝 Área de Conteúdos — Semana 1</div>
+                <div style="color: #1565c0; font-size: 0.95rem;">
+                    Posts criados e agendados. Clique nos botões para acessar os arquivos ou copiar as legendas.
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                
+                <!-- POST A -->
+                <div class="post-list-item pronto">
+                    <div class="post-list-header">
+                        <div>
+                            <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Proimagem LinkedIn • Terça, 18/02</div>
+                            <h3 style="font-size: 1.1rem; color: #333; margin: 0;">Post A — Carrossel Speakers Brasileiros</h3>
+                        </div>
+                        <div style="background: #4caf50; color: white; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 20px;">✅ PRONTO</div>
+                    </div>
+                    
+                    <div class="post-list-body">
+                        <div class="post-tags">
+                            <span class="post-tag-small" style="background: #e8eaf6; color: #3949ab;">💼 LinkedIn</span>
+                            <span class="post-tag-small" style="background: #f3e5f5; color: #7b1fa2;">📑 Carrossel (5 slides)</span>
+                            <span class="post-tag-small" style="background: #e8f5e9; color: #2e7d32;">✅ Concluído</span>
+                        </div>
+                        
+                        <div style="font-weight: 600; color: #555; font-size: 0.9rem; margin-bottom: 8px;">💼 Legenda LinkedIn:</div>
+                        <div class="legenda-box">
+                            Ronaldo Lemos. Simone Kliass. Franklin Costa. Luciane Coutinho. Esses são só alguns dos brasileiros que sobem ao palco do South by Southwest em março — num festival onde a nossa delegação é, há anos, a maior do mundo.<br><br>O Brasil tá na moda. E quem melhor pra contar essa história do que a gente mesmo?<br><br>A gente não vai lá pra aparecer. A gente vai pra construir, conectar e deixar marca.<br><br>Nossa equipe estará em Austin de 12 a 18 de março pelo terceiro ano seguido — registrando cada momento de quem entende que presença no SXSW é ativo de marca, não souvenir de viagem.<br><br>Se você vai e quer uma cobertura de foto e vídeo feita por quem conhece o evento por dentro, fala com a gente. Ainda temos vagas — e tudo fechado em real, coordenado em português, com entrega ainda durante o festival.<br><br>👇 Manda uma mensagem ou comenta aqui.<br><br>#SXSW #SXSW2026 #SPHouse #BrasilNoMundo #InovaçãoBrasileira
+                        </div>
+                        
+                        <textarea id="legenda-post-a-li" style="display:none;">Ronaldo Lemos. Simone Kliass. Franklin Costa. Luciane Coutinho. Esses são só alguns dos brasileiros que sobem ao palco do South by Southwest em março — num festival onde a nossa delegação é, há anos, a maior do mundo.
+
+O Brasil tá na moda. E quem melhor pra contar essa história do que a gente mesmo?
+
+A gente não vai lá pra aparecer. A gente vai pra construir, conectar e deixar marca.
+
+Nossa equipe estará em Austin de 12 a 18 de março pelo terceiro ano seguido — registrando cada momento de quem entende que presença no SXSW é ativo de marca, não souvenir de viagem.
+
+Se você vai e quer uma cobertura de foto e vídeo feita por quem conhece o evento por dentro, fala com a gente. Ainda temos vagas — e tudo fechado em real, coordenado em português, com entrega ainda durante o festival.
+
+👇 Manda uma mensagem ou comenta aqui.
+
+#SXSW #SXSW2026 #SPHouse #BrasilNoMundo #InovaçãoBrasileira</textarea>
+                        
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 12px; font-style: italic;">
+                            📱 Repost Instagram: Qua/Qui (19/02) via @grupoproimagem ou @proimagemeventos
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-action btn-copiar" onclick="copiarTexto('legenda-post-a-li')">
+                                <span>📋</span> Copiar Legenda
+                            </button>
+                            <a href="https://1drv.ms/b/c/607d846b17c4b5af/IQDE9k9rGYElQ70MOFS3rTWiAYCaSE74mL7ocJTU9LycHlI?e=GF3qXm" target="_blank" class="btn-action btn-linkedin">
+                                <span>💼</span> Ver PDF LinkedIn
+                            </a>
+                            <a href="https://onedrive.live.com/?id=%2Fpersonal%2F607d846b17c4b5af%2FDocuments%2F%23PROIMAGEM%20COMUNICA%C3%87%C3%83O%20%2D%202025%20EM%20DIANTE%2F01%2E%20Grupo%20Proimagem%2F2025%2F15%2E%20Arte%20Whats%20SXSW%202026%2F1x%2FArtes%20SXSW%20%2D%20Bia%2FPost%20A%20%2D%20Linkedin%20Grupo%20Proimagem%2FSXSW%20%2D%20Post%201&listurl=%2Fpersonal%2F607d846b17c4b5af%2FDocuments&viewid=085b29b7%2D2b88%2D4ac1%2Daa81%2D3e168e3e2bcc" target="_blank" class="btn-action btn-instagram">
+                                <span>📱</span> Ver Imagens Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POST B -->
+                <div class="post-list-item producao">
+                    <div class="post-list-header">
+                        <div>
+                            <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Ju LinkedIn • Quarta, 19/02</div>
+                            <h3 style="font-size: 1.1rem; color: #333; margin: 0;">Post B — Case OCLB</h3>
+                        </div>
+                        <div style="background: #ff9800; color: white; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 20px;">🔧 EM PRODUÇÃO</div>
+                    </div>
+                    
+                    <div class="post-list-body">
+                        <div class="post-tags">
+                            <span class="post-tag-small" style="background: #e8eaf6; color: #3949ab;">💼 LinkedIn</span>
+                            <span class="post-tag-small" style="background: #e8f5e9; color: #1b5e20;">👤 Perfil Ju</span>
+                            <span class="post-tag-small" style="background: #fce4ec; color: #880e4f;">📷 Foto/Vídeo</span>
+                        </div>
+                        
+                        <div style="background: #fff3e0; border-left: 3px solid #ff9800; padding: 12px; border-radius: 4px; font-size: 0.85rem; color: #e65100; margin-bottom: 12px;">
+                            ⚠️ <strong>Aguardando:</strong> Material da OCLB (foto ou vídeo)
+                        </div>
+                        
+                        <div style="font-weight: 600; color: #555; font-size: 0.9rem; margin-bottom: 8px;">💼 Legenda LinkedIn (Perfil Ju):</div>
+                        <div class="legenda-box">
+                            A gente sempre fala da importância de ter cobertura profissional em eventos. Mas vocês querem ver na prática o que isso significa?<br><br>Ano passado, a OCLB levou uma equipe pro SXSW e contratou a gente pra registrar. Não foi só "tirar foto". Foi garantir que cada momento estratégico daqueles 6 dias virasse conteúdo — pra LinkedIn, pra site, pra pitch interno, pra mostrar pro conselho.<br><br>E o resultado? Eles usaram o material o ano inteiro. No site, nas apresentações, nas redes. ROI de verdade.<br><br>A gente tá indo de novo esse ano. Se você vai pro SXSW e quer transformar presença em conteúdo de valor, vamos conversar. Ainda temos vagas.
+                        </div>
+                        
+                        <textarea id="legenda-post-b-ju" style="display:none;">A gente sempre fala da importância de ter cobertura profissional em eventos. Mas vocês querem ver na prática o que isso significa?
+
+Ano passado, a OCLB levou uma equipe pro SXSW e contratou a gente pra registrar. Não foi só "tirar foto". Foi garantir que cada momento estratégico daqueles 6 dias virasse conteúdo — pra LinkedIn, pra site, pra pitch interno, pra mostrar pro conselho.
+
+E o resultado? Eles usaram o material o ano inteiro. No site, nas apresentações, nas redes. ROI de verdade.
+
+A gente tá indo de novo esse ano. Se você vai pro SXSW e quer transformar presença em conteúdo de valor, vamos conversar. Ainda temos vagas.</textarea>
+                        
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 12px; font-style: italic;">
+                            📱 Repost Instagram: Sex/Sáb (20/02) via @proimagemeventos
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-action btn-copiar" onclick="copiarTexto('legenda-post-b-ju')">
+                                <span>📋</span> Copiar Legenda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POST C -->
+                <div class="post-list-item producao">
+                    <div class="post-list-header">
+                        <div>
+                            <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Proimagem LinkedIn • Sexta, 20/02</div>
+                            <h3 style="font-size: 1.1rem; color: #333; margin: 0;">Post C — Carrossel Packs e Preços</h3>
+                        </div>
+                        <div style="background: #ff9800; color: white; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 20px;">🔧 EM PRODUÇÃO</div>
+                    </div>
+                    
+                    <div class="post-list-body">
+                        <div class="post-tags">
+                            <span class="post-tag-small" style="background: #e8eaf6; color: #3949ab;">💼 LinkedIn</span>
+                            <span class="post-tag-small" style="background: #f3e5f5; color: #7b1fa2;">📑 Carrossel</span>
+                        </div>
+                        
+                        <div style="background: #fff3e0; border-left: 3px solid #ff9800; padding: 12px; border-radius: 4px; font-size: 0.85rem; color: #e65100; margin-bottom: 12px;">
+                            ⚠️ <strong>Pendente:</strong> Nomes e valores dos 4 packs (slides 3–6)
+                        </div>
+                        
+                        <div style="font-weight: 600; color: #555; font-size: 0.9rem; margin-bottom: 8px;">💼 Legenda LinkedIn:</div>
+                        <div class="legenda-box">
+                            "Quanto custa ter uma cobertura profissional no SXSW?"<br><br>A pergunta que mais recebemos. E a resposta: depende do que você precisa.<br><br>A gente montou 4 pacotes diferentes — de cobertura básica a produção completa. Tudo fechado em reais, sem surpresa de câmbio. Coordenação em português. Entregas durante o evento.<br><br>Desliza aí pra ver os pacotes e valores. E se o que você precisa não tá aqui, a gente monta sob medida.<br><br>Vagas limitadas. Chama no direct ou comenta aqui que a gente te explica tudo.
+                        </div>
+                        
+                        <textarea id="legenda-post-c-li" style="display:none;">"Quanto custa ter uma cobertura profissional no SXSW?"
+
+A pergunta que mais recebemos. E a resposta: depende do que você precisa.
+
+A gente montou 4 pacotes diferentes — de cobertura básica a produção completa. Tudo fechado em reais, sem surpresa de câmbio. Coordenação em português. Entregas durante o evento.
+
+Desliza aí pra ver os pacotes e valores. E se o que você precisa não tá aqui, a gente monta sob medida.
+
+Vagas limitadas. Chama no direct ou comenta aqui que a gente te explica tudo.</textarea>
+                        
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 12px; font-style: italic;">
+                            📱 Repost Instagram: Sáb/Dom (21/02) via @grupoproimagem
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-action btn-copiar" onclick="copiarTexto('legenda-post-c-li')">
+                                <span>📋</span> Copiar Legenda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB: RECURSOS -->
+        <div id="recursos" class="tab-content">
+            <div class="resources-grid">
+                <div class="resource-item" onclick="showDocument('resumo')">
+                    <div class="resource-info">
+                        <h3>📋 Resumo da Reunião</h3>
+                        <p>Tópicos principais, restrições legais e contexto SXSW 2026</p>
+                    </div>
+                    <span class="view-btn">Visualizar →</span>
+                </div>
+
+                <div class="resource-item" onclick="showDocument('dos-donts')">
+                    <div class="resource-info">
+                        <h3>✅ Do's and Don'ts</h3>
+                        <p>Diretrizes do que fazer e evitar no projeto</p>
+                    </div>
+                    <span class="view-btn">Visualizar →</span>
+                </div>
+
+                <div class="resource-item" onclick="showDocument('insights')">
+                    <div class="resource-info">
+                        <h3>💡 Insights Iniciais</h3>
+                        <p>Insights estratégicos e operacionais do projeto</p>
+                    </div>
+                    <span class="view-btn">Visualizar →</span>
+                </div>
+
+                <div class="resource-item" onclick="showDocument('cronograma')">
+                    <div class="resource-info">
+                        <h3>📅 Cronograma Completo</h3>
+                        <p>Próximos passos detalhados e prazos</p>
+                    </div>
+                    <span class="view-btn">Visualizar →</span>
+                </div>
+
+                <div class="resource-item" onclick="showDocument('proimagem')">
+                    <div class="resource-info">
+                        <h3>🏢 Informações Proimagem</h3>
+                        <p>Dados corporativos, histórico e posicionamento</p>
+                    </div>
+                    <span class="view-btn">Visualizar →</span>
+                </div>
+            </div>
+
+            <div id="documentViewer" style="display: none; margin-top: 24px; padding: 24px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 16px;">
+                    <h3 id="docTitle" style="color: #585852; margin: 0;"></h3>
+                    <button onclick="closeDocument()" style="background: #f5f5f5; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                        ✕ Fechar
+                    </button>
+                </div>
+                <div id="docContent" style="line-height: 1.8; max-height: 600px; overflow-y: auto; padding-right: 12px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ESTRATÉGIA COMERCIAL -->
+        <div id="estrategia" class="tab-content">
+
+            <!-- Cabeçalho / Proposta de Valor -->
+            <div style="background: linear-gradient(135deg, #585852 0%, #94948b 100%); border-radius: 12px; padding: 28px; color: white; margin-bottom: 24px;">
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.65; margin-bottom: 10px;">Proposta de Valor Central</div>
+                <h2 style="font-family: 'Roboto Slab', serif; font-size: 1.35rem; line-height: 1.7; font-weight: 500; font-style: italic; margin-bottom: 16px;">
+                    "Há três anos levando brasileiros ao SXSW com tranquilidade. Você fecha em real, combina em português, e recebe as primeiras entregas enquanto o evento ainda está acontecendo."
+                </h2>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 0.82rem;">3ª edição consecutiva</span>
+                    <span style="background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 0.82rem;">Equipe própria in loco</span>
+                    <span style="background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 0.82rem;">Pagamento em reais</span>
+                    <span style="background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 0.82rem;">Entrega durante o evento</span>
+                </div>
+            </div>
+
+            <!-- Linha 1: Posicionamento + Público-alvo -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 20px;">
+
+                <!-- Posicionamento -->
+                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                    <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 14px; font-size: 1rem;">🎯 Posicionamento</h3>
+                    <p style="color: #555; font-size: 0.9rem; line-height: 1.75; margin-bottom: 14px;">
+                        A Proimagem <strong>não é fornecedora oficial do SXSW</strong> — e esse não é o diferencial. O diferencial é ser a <strong>única produtora brasileira com três anos consecutivos</strong> de experiência dentro do evento, com equipe própria no local, conhecimento do ecossistema e relacionamento construído com a comunidade brasileira que vai lá.
+                    </p>
+                    <div style="background: #f8f8f8; border-radius: 8px; padding: 14px;">
+                        <div style="font-size: 0.8rem; font-weight: 700; color: #585852; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">Na prática isso significa:</div>
+                        <div style="display: grid; gap: 7px;">
+                            <div style="display: flex; align-items: center; gap: 10px; font-size: 0.87rem; color: #555;"><span style="color: #fdb913; font-weight: 700; font-size: 1rem;">✓</span> Sem barreira de idioma</div>
+                            <div style="display: flex; align-items: center; gap: 10px; font-size: 0.87rem; color: #555;"><span style="color: #fdb913; font-weight: 700; font-size: 1rem;">✓</span> Tudo fechado em reais, nota fiscal brasileira</div>
+                            <div style="display: flex; align-items: center; gap: 10px; font-size: 0.87rem; color: #555;"><span style="color: #fdb913; font-weight: 700; font-size: 1rem;">✓</span> Coordenação em tempo real via WhatsApp</div>
+                            <div style="display: flex; align-items: center; gap: 10px; font-size: 0.87rem; color: #555;"><span style="color: #fdb913; font-weight: 700; font-size: 1rem;">✓</span> Equipe que entende o cliente antes de começar a filmar</div>
+                            <div style="display: flex; align-items: center; gap: 10px; font-size: 0.87rem; color: #555;"><span style="color: #fdb913; font-weight: 700; font-size: 1rem;">✓</span> Entregas parciais ainda durante o festival</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Público-alvo -->
+                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                    <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 14px; font-size: 1rem;">👤 Público-alvo</h3>
+                    <div style="background: #fef9ec; border-left: 4px solid #fdb913; border-radius: 8px; padding: 14px; margin-bottom: 12px;">
+                        <div style="font-weight: 700; color: #856404; font-size: 0.87rem; margin-bottom: 6px;">Primário — "Nerd Corporativo"</div>
+                        <p style="font-size: 0.87rem; color: #666; margin: 0; line-height: 1.65;">Diretores de marketing, gerentes de produto e tecnologia, fundadores e speakers. Intelectual, pragmático em negócios, consome LinkedIn durante o trabalho.</p>
+                    </div>
+                    <div style="background: #f5f5f5; border-left: 4px solid #94948b; border-radius: 8px; padding: 14px; margin-bottom: 12px;">
+                        <div style="font-weight: 700; color: #585852; font-size: 0.87rem; margin-bottom: 6px;">Secundário — Empresas e Marcas</div>
+                        <p style="font-size: 0.87rem; color: #666; margin: 0; line-height: 1.65;">Empresas e marcas que ativam na Casa São Paulo ou enviam delegações ao evento.</p>
+                    </div>
+                    <div style="background: #e3f2fd; border-left: 3px solid #2196f3; border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 0.82rem; font-weight: 700; color: #1565c0; margin-bottom: 4px;">💡 Comportamento de compra</div>
+                        <p style="font-size: 0.83rem; color: #1565c0; margin: 0; line-height: 1.6;">Compram passagem e ingresso com antecedência, mas deixam a cobertura audiovisual para depois. <strong>Fevereiro é o mês de decisão.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oferta -->
+            <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 20px;">
+                <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">📦 Oferta</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+                    <div style="border: 2px solid #fdb913; border-radius: 10px; padding: 18px;">
+                        <div style="font-weight: 700; color: #fdb913; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Packs — Acessíveis</div>
+                        <p style="font-size: 0.87rem; color: #555; line-height: 1.65; margin-bottom: 10px;">Quatro nomenclaturas de pacotes pensados para o ritmo real do SXSW — 7 dias intensos, descentralizados, em múltiplos locais. Acessíveis para autônomos e profissionais individuais.</p>
+                        <div style="background: #fff9e6; border-radius: 6px; padding: 10px; font-size: 0.83rem; color: #856404; font-style: italic;">⚠️ Valores a confirmar com Ju — pendente para Post C</div>
+                    </div>
+                    <div style="border: 2px solid #585852; border-radius: 10px; padding: 18px;">
+                        <div style="font-weight: 700; color: #585852; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Projetos Personalizados — Cereja do Bolo</div>
+                        <p style="font-size: 0.87rem; color: #555; line-height: 1.65; margin-bottom: 10px;">Para marcas e empresas com escopo maior. Escopo definido conforme briefing do cliente.</p>
+                        <div style="display: grid; gap: 6px; font-size: 0.85rem;">
+                            <div style="display: flex; gap: 8px; align-items: center; color: #555;"><span style="color: #585852;">●</span> Billboard</div>
+                            <div style="display: flex; gap: 8px; align-items: center; color: #555;"><span style="color: #585852;">●</span> Som Livre</div>
+                            <div style="display: flex; gap: 8px; align-items: center; color: #555;"><span style="color: #585852;">●</span> Outros customizados</div>
+                        </div>
+                    </div>
+                    <div style="border: 2px dashed #ccc; border-radius: 10px; padding: 18px; background: #fafafa;">
+                        <div style="font-weight: 700; color: #585852; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">🤝 Em Negociação 2026</div>
+                        <div style="display: grid; gap: 6px; font-size: 0.85rem; color: #666;">
+                            <div>Billboard</div>
+                            <div>Som Livre</div>
+                            <div>3 grandes players do evento</div>
+                            <div>Simone Crias</div>
+                            <div>SXSW Sports &amp; Learning</div>
+                            <div>UCLiB (parceiro de Londres)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diferenciais competitivos -->
+            <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 20px;">
+                <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">🏆 Diferenciais Competitivos</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+                    <div style="padding: 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">🎬</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #585852; margin-bottom: 3px;">Experiência específica</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">3 anos consecutivos no SXSW, não em eventos genéricos</div></div>
+                    </div>
+                    <div style="padding: 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">🇧🇷</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #585852; margin-bottom: 3px;">Equipe brasileira no local</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Tati, Henrique, Fran, Denis — conhecem credenciais, logística e o ritmo do evento</div></div>
+                    </div>
+                    <div style="padding: 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">💰</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #585852; margin-bottom: 3px;">Pagamento em reais</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Diferencial declarado e elogiado pelos clientes das edições anteriores</div></div>
+                    </div>
+                    <div style="padding: 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">📲</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #585852; margin-bottom: 3px;">Coordenação em tempo real</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">WhatsApp, português, adaptação ao vivo — no SXSW o plano muda toda hora</div></div>
+                    </div>
+                    <div style="padding: 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">⚡</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #585852; margin-bottom: 3px;">Entrega durante o evento</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Cliente recebe material ainda em Austin, enquanto o evento está acontecendo</div></div>
+                    </div>
+                    <div style="padding: 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">🏠</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #585852; margin-bottom: 3px;">Conhecimento da Casa São Paulo</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Hub central da delegação brasileira — 2.200m², 16 mil visitantes esperados</div></div>
+                    </div>
+                    <div style="padding: 14px; background: #e8f5e9; border-radius: 8px; border-left: 3px solid #4caf50; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0; line-height: 1;">🥇</span>
+                        <div><div style="font-weight: 700; font-size: 0.87rem; color: #2e7d32; margin-bottom: 3px;">Concorrência praticamente inexistente</div><div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Nenhuma agência declarada competindo com o mesmo posicionamento</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha: Restrições + Funil -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 20px;">
+
+                <!-- Restrições -->
+                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                    <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">⚠️ Restrições Importantes</h3>
+                    <div style="display: grid; gap: 10px;">
+                        <div style="background: #ffebee; border-left: 4px solid #f44336; border-radius: 8px; padding: 14px;">
+                            <div style="font-weight: 700; font-size: 0.87rem; color: #c62828; margin-bottom: 6px;">🚫 NUNCA usar o logo oficial do SXSW</div>
+                            <div style="font-size: 0.83rem; color: #666; line-height: 1.6;">Advertência legal da Traceman (porta-voz do SXSW no Brasil). Risco jurídico real.</div>
+                        </div>
+                        <div style="background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 8px; padding: 14px;">
+                            <div style="font-weight: 700; font-size: 0.87rem; color: #2e7d32; margin-bottom: 6px;">✅ Permitido</div>
+                            <div style="font-size: 0.83rem; color: #666; line-height: 1.6;">Escrever "SXSW" ou "South by Southwest" por extenso em qualquer material.</div>
+                        </div>
+                        <div style="background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 8px; padding: 14px;">
+                            <div style="font-weight: 700; font-size: 0.87rem; color: #e65100; margin-bottom: 6px;">🧭 Posicionamento correto</div>
+                            <div style="font-size: 0.83rem; color: #666; line-height: 1.6;">Não dar impressão de ser fornecedor oficial ou chancelado. Evitar prospectar ativamente líderes de grupos com curadoria.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Funil -->
+                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                    <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">📈 Funil de Vendas — 2025 vs Meta 2026</h3>
+                    <div style="display: grid; gap: 8px;">
+                        <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 10px 12px; background: #f9f9f9; border-radius: 8px; font-size: 0.87rem;">
+                            <span style="color: #585852;">Prospects ativados</span>
+                            <span style="color: #94948b; font-weight: 600;">550+</span>
+                            <span style="background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.78rem; white-space: nowrap;">↑ LinkedIn orgânico</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 10px 12px; background: #f9f9f9; border-radius: 8px; font-size: 0.87rem;">
+                            <span style="color: #585852;">Retornos reais</span>
+                            <span style="color: #94948b; font-weight: 600;">150</span>
+                            <span style="background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.78rem; white-space: nowrap;">↑ aquecimento</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 10px 12px; background: #f9f9f9; border-radius: 8px; font-size: 0.87rem;">
+                            <span style="color: #585852;">Orçamentos gerados</span>
+                            <span style="color: #94948b; font-weight: 600;">30</span>
+                            <span style="background: #fff3e0; color: #e65100; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.78rem;">manter</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 10px 12px; background: #f9f9f9; border-radius: 8px; font-size: 0.87rem;">
+                            <span style="color: #585852;">Projetos fechados</span>
+                            <span style="color: #94948b; font-weight: 600;">3</span>
+                            <span style="background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.78rem; white-space: nowrap;">1–2 grandes</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 12px; background: #fef9ec; border-radius: 8px; border: 1px solid #fdb913; font-size: 0.87rem;">
+                            <span style="color: #585852; font-weight: 700;">Receita total</span>
+                            <span style="color: #585852; font-weight: 700;">R$ 21.193</span>
+                            <span style="background: #fdb913; color: white; padding: 2px 8px; border-radius: 12px; font-weight: 700; font-size: 0.78rem;">superar</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 12px; background: #ffebee; border-left: 3px solid #f44336; border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 0.82rem; font-weight: 700; color: #c62828; margin-bottom: 4px;">⚠️ Gap identificado</div>
+                        <div style="font-size: 0.82rem; color: #666; line-height: 1.6;">Entre interesse (150) e orçamento (30). Conteúdo de valor + packs com preço visível devem reduzir esse gap em 2026.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canais -->
+            <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 20px;">
+                <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">📡 Estratégia de Canais</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+                    <div style="background: #e8eaf6; border-radius: 10px; padding: 18px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 1.2rem;">💼</span><span style="font-weight: 700; color: #3949ab;">LinkedIn</span></div>
+                            <span style="background: #3949ab; color: white; font-size: 0.72rem; padding: 3px 10px; border-radius: 10px; font-weight: 700;">CONVERSÃO</span>
+                        </div>
+                        <div style="display: grid; gap: 8px; margin-bottom: 10px;">
+                            <div style="background: white; border-radius: 8px; padding: 10px 12px;">
+                                <div style="font-weight: 700; font-size: 0.85rem; color: #585852; margin-bottom: 3px;">👤 Perfil da Ju (Juliana Gongora)</div>
+                                <div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Voz pessoal, narrativa, bastidores, casos reais. Tom solto e humano.</div>
+                            </div>
+                            <div style="background: white; border-radius: 8px; padding: 10px 12px;">
+                                <div style="font-weight: 700; font-size: 0.85rem; color: #585852; margin-bottom: 3px;">🏢 Página Grupo Proimagem</div>
+                                <div style="font-size: 0.82rem; color: #666; line-height: 1.5;">Institucional com alma. Um milímetro mais formal, sem perder calor.</div>
+                            </div>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 10px 12px; border-left: 3px solid #3949ab;">
+                            <div style="font-size: 0.8rem; font-weight: 700; color: #3949ab; margin-bottom: 3px;">Estratégia de colaboração</div>
+                            <div style="font-size: 0.8rem; color: #666;">Ju compartilha → grupo amplifica. Nunca as duas vozes dizendo a mesma coisa ao mesmo tempo.</div>
+                        </div>
+                    </div>
+                    <div style="background: #f5f5f5; border-radius: 10px; padding: 18px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 1.2rem;">📱</span><span style="font-weight: 700; color: #585852;">Instagram</span></div>
+                            <span style="background: #94948b; color: white; font-size: 0.72rem; padding: 3px 10px; border-radius: 10px; font-weight: 700;">VITRINE</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: #666; line-height: 1.65; margin-bottom: 12px;">Repostar o que performa no LinkedIn, manter presença, não gerar conteúdo original.</p>
+                        <div style="display: grid; gap: 7px; font-size: 0.83rem; color: #555;">
+                            <div style="display: flex; gap: 8px; align-items: flex-start;"><span style="color: #e4405f; font-size: 0.7rem; margin-top: 4px;">●</span><div>Conteúdo institucional → <strong>@proimagemeventos</strong></div></div>
+                            <div style="display: flex; gap: 8px; align-items: flex-start;"><span style="color: #e4405f; font-size: 0.7rem; margin-top: 4px;">●</span><div>Comunidade e bastidor → <strong>@grupoproimagem</strong></div></div>
+                            <div style="display: flex; gap: 8px; align-items: flex-start;"><span style="color: #e4405f; font-size: 0.7rem; margin-top: 4px;">●</span><div>Evento ao vivo → <strong>ambas</strong></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilares + Tom de voz -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 20px;">
+
+                <!-- Pilares -->
+                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                    <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">📋 Pilares de Conteúdo</h3>
+                    <div style="display: grid; gap: 8px;">
+                        <div style="padding: 12px 14px; background: #e8eaf6; border-radius: 8px; border-left: 3px solid #3949ab; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;">
+                            <div><div style="font-weight: 700; font-size: 0.85rem; color: #3949ab;">🌎 Comunidade brasileira no SXSW</div><div style="font-size: 0.8rem; color: #666; margin-top: 2px;">Autoridade e posicionamento</div></div>
+                            <span style="font-size: 0.75rem; color: #3949ab; background: white; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">LinkedIn (ambos)</span>
+                        </div>
+                        <div style="padding: 12px 14px; background: #e8f5e9; border-radius: 8px; border-left: 3px solid #4caf50; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;">
+                            <div><div style="font-weight: 700; font-size: 0.85rem; color: #2e7d32;">✅ Prova social — casos reais</div><div style="font-size: 0.8rem; color: #666; margin-top: 2px;">Credibilidade e conversão</div></div>
+                            <span style="font-size: 0.75rem; color: #2e7d32; background: white; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">LinkedIn Ju</span>
+                        </div>
+                        <div style="padding: 12px 14px; background: #fef9ec; border-radius: 8px; border-left: 3px solid #fdb913; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;">
+                            <div><div style="font-weight: 700; font-size: 0.85rem; color: #856404;">🏠 Casa São Paulo</div><div style="font-size: 0.8rem; color: #666; margin-top: 2px;">Contextualizar o ecossistema</div></div>
+                            <span style="font-size: 0.75rem; color: #856404; background: white; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">LinkedIn Proimagem</span>
+                        </div>
+                        <div style="padding: 12px 14px; background: #f3e5f5; border-radius: 8px; border-left: 3px solid #7b1fa2; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;">
+                            <div><div style="font-weight: 700; font-size: 0.85rem; color: #7b1fa2;">🎙️ Speakers brasileiros</div><div style="font-size: 0.8rem; color: #666; margin-top: 2px;">Relevância e alcance</div></div>
+                            <span style="font-size: 0.75rem; color: #7b1fa2; background: white; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">LinkedIn Proimagem</span>
+                        </div>
+                        <div style="padding: 12px 14px; background: #ffebee; border-radius: 8px; border-left: 3px solid #f44336; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;">
+                            <div><div style="font-weight: 700; font-size: 0.85rem; color: #c62828;">💰 Oferta — packs e projetos</div><div style="font-size: 0.8rem; color: #666; margin-top: 2px;">Venda direta</div></div>
+                            <span style="font-size: 0.75rem; color: #c62828; background: white; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">LinkedIn Proimagem</span>
+                        </div>
+                        <div style="padding: 12px 14px; background: #f5f5f5; border-radius: 8px; border-left: 3px solid #94948b; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;">
+                            <div><div style="font-weight: 700; font-size: 0.85rem; color: #585852;">🎬 Bastidores da equipe</div><div style="font-size: 0.8rem; color: #666; margin-top: 2px;">Humanização</div></div>
+                            <span style="font-size: 0.75rem; color: #585852; background: white; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">Instagram</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tom de voz + Objeções -->
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                        <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 14px; font-size: 1rem;">🗣️ Tom de Voz</h3>
+                        <div style="display: grid; gap: 10px;">
+                            <div style="background: #fef9ec; border-left: 3px solid #fdb913; border-radius: 8px; padding: 12px 14px;">
+                                <div style="font-weight: 700; font-size: 0.85rem; color: #856404; margin-bottom: 4px;">👤 Voz da Ju</div>
+                                <p style="font-size: 0.83rem; color: #666; margin: 0; line-height: 1.6;">Pessoal, direta, orgulho brasileiro sem ser panfletária. "A gente", "jeitinho de se virar". Não soa como post corporativo.</p>
+                            </div>
+                            <div style="background: #f5f5f5; border-left: 3px solid #585852; border-radius: 8px; padding: 12px 14px;">
+                                <div style="font-weight: 700; font-size: 0.85rem; color: #585852; margin-bottom: 4px;">🏢 Voz da Proimagem</div>
+                                <p style="font-size: 0.83rem; color: #666; margin: 0; line-height: 1.6;">Um milímetro mais formal, mesmo calor. Dados e contexto com alma. Nunca frio.</p>
+                            </div>
+                            <div style="background: #e8f5e9; border-left: 3px solid #4caf50; border-radius: 8px; padding: 12px 14px;">
+                                <div style="font-size: 0.8rem; color: #555; font-style: italic; line-height: 1.6;">"Pessoas se conectam com pessoas. O Brasil está na moda — e quem melhor pra contar essa história do que a gente mesmo?"</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPIs -->
+                    <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+                        <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 14px; font-size: 1rem;">🎯 KPIs de Sucesso</h3>
+                        <div style="display: grid; gap: 8px; font-size: 0.85rem;">
+                            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: #fef9ec; border-radius: 6px;"><span style="color: #fdb913; font-weight: 700; flex-shrink: 0;">★</span><span style="color: #555;">1–2 grandes projetos fechados até <strong>28/02</strong></span></div>
+                            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: #fef9ec; border-radius: 6px;"><span style="color: #fdb913; font-weight: 700; flex-shrink: 0;">★</span><span style="color: #555;">Vender packs (meta a definir com Ju)</span></div>
+                            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: #f9f9f9; border-radius: 6px;"><span style="color: #94948b; font-weight: 700; flex-shrink: 0;">◎</span><span style="color: #555;">Leads qualificados via LinkedIn</span></div>
+                            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: #f9f9f9; border-radius: 6px;"><span style="color: #94948b; font-weight: 700; flex-shrink: 0;">◎</span><span style="color: #555;">Comentários e compartilhamentos no LinkedIn</span></div>
+                            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: #f9f9f9; border-radius: 6px;"><span style="color: #94948b; font-weight: 700; flex-shrink: 0;">◎</span><span style="color: #555;">Mensagens diretas sobre serviços</span></div>
+                            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: #e8f5e9; border-radius: 6px; margin-top: 4px;"><span style="color: #4caf50; font-weight: 700; flex-shrink: 0;">✓</span><span style="color: #555;"><strong>Meta final:</strong> equipe completa confirmada para 12–18/03 com agenda cheia e viável</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objeções -->
+            <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 20px;">
+                <h3 style="font-family: 'Roboto Slab', serif; color: #585852; margin-bottom: 16px; font-size: 1rem;">💬 Principais Objeções e Respostas</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+                    <div style="border-radius: 10px; overflow: hidden; border: 1px solid #e0e0e0;">
+                        <div style="background: #ffebee; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; color: #c62828;">❌ "Tá caro"</div>
+                        <div style="background: #fafafa; padding: 12px 14px; font-size: 0.84rem; color: #555; line-height: 1.65;">Serviço fechado em reais, sem surpresa cambial. Divide o custo do evento numa entrega que dura o ano inteiro.</div>
+                    </div>
+                    <div style="border-radius: 10px; overflow: hidden; border: 1px solid #e0e0e0;">
+                        <div style="background: #ffebee; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; color: #c62828;">❌ "Faço com o celular"</div>
+                        <div style="background: #fafafa; padding: 12px 14px; font-size: 0.84rem; color: #555; line-height: 1.65;">Celular registra o que aconteceu. A equipe registra <em>quem você é</em> — com roteiro, coordenação e entrega profissional.</div>
+                    </div>
+                    <div style="border-radius: 10px; overflow: hidden; border: 1px solid #e0e0e0;">
+                        <div style="background: #ffebee; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; color: #c62828;">❌ "Sem budget"</div>
+                        <div style="background: #fafafa; padding: 12px 14px; font-size: 0.84rem; color: #555; line-height: 1.65;">Packs acessíveis pensados para diferentes escopos. Vale conversar antes de decidir.</div>
+                    </div>
+                    <div style="border-radius: 10px; overflow: hidden; border: 1px solid #e0e0e0;">
+                        <div style="background: #ffebee; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; color: #c62828;">❌ "Contrato alguém em Austin"</div>
+                        <div style="background: #fafafa; padding: 12px 14px; font-size: 0.84rem; color: #555; line-height: 1.65;">Cinegrafista local não entende "fica mais natural". Não fala português. Não conhece seu contexto. Não entrega enquanto o evento acontece.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Dados das tarefas com categorias e status
+                const taskData = {
+            13: {
+                tasks: [
+                    { text: 'Reunião Inicial com a Ju', category: 'estruturacao', done: true },
+                    { text: 'Organização das informações e documentos', category: 'estruturacao', done: true }
+                ]
+            },
+            14: {
+                tasks: [
+                    { text: 'Pesquisa identidade visual SXSW 2026', category: 'estruturacao', done: false }
+                ]
+            },
+            17: {
+                tasks: [
+                    { text: 'Criar estratégia de conteúdo', category: 'conteudo', done: true },
+                    { text: 'Criação do carrossel Post A (arte)', category: 'conteudo', done: true }
+                ]
+            },
+            18: {
+                tasks: [
+                    { text: '✅ Enviar Post A para aprovação', category: 'conteudo', done: true }
+                ]
+            },
+            19: {
+                tasks: [
+                    { text: '📤 Publicar Post A — Carrossel Speakers (Proimagem LinkedIn)', category: 'conteudo', done: false },
+                    { text: 'Criar material Post B (Ju LinkedIn)', category: 'conteudo', done: false }
+                ]
+            },
+            20: {
+                tasks: [
+                    { text: 'Criar material Post C — Carrossel Packs', category: 'conteudo', done: false },
+                    { text: '📤 Publicar Post B — Caso OCLB (Ju LinkedIn)', category: 'conteudo', done: false },
+                    { text: '📤 Repost Post A — Instagram', category: 'conteudo', done: false },
+                    { text: 'Acompanhamento/relatório semanal das redes', category: 'vendas', done: false }
+                ]
+            },
+            23: {
+                tasks: [
+                    { text: '📤 Publicar Post C — Carrossel Packs (Proimagem LinkedIn)', category: 'conteudo', done: false },
+                    { text: '📤 Repost Post B — Instagram', category: 'conteudo', done: false }
+                ]
+            },
+            24: {
+                tasks: [
+                    { text: 'Conteúdo a definir', category: 'conteudo', done: false }
+                ]
+            },
+            25: {
+                tasks: [
+                    { text: 'Conteúdo a definir', category: 'conteudo', done: false }
+                ]
+            },
+            26: {
+                tasks: [
+                    { text: 'Conteúdo a definir', category: 'conteudo', done: false }
+                ]
+            },
+            27: {
+                tasks: [
+                    { text: '🔴 Última chamada — Vagas esgotando', category: 'critico', done: false }
+                ]
+            },
+            28: {
+                tasks: [
+                    { text: '🔴 DEADLINE — Fechamento projetos grandes', category: 'critico', done: false }
+                ]
+            }
+        };
+
+        // ============================================
+        // SISTEMA INTERATIVO - localStorage + CRUD
+        // ============================================
+        
+        let dashboardData = {
+            projetos: [],
+            leads: [],
+            packs: [],
+            linkedinPosts: [],
+            instagramPosts: [],
+            horas: []
+        };
+
+        // Inicialização
+        function inicializarDashboard() {
+            const saved = localStorage.getItem('dashboardSXSW');
+            if (saved) {
+                try {
+                    dashboardData = JSON.parse(saved);
+                    console.log('📦 Dados carregados do localStorage');
+                } catch (e) {
+                    console.error('Erro ao carregar dados:', e);
+                }
+            } else {
+                dashboardData.horas = [
+                    { id: 1, atividade: "Reunião Inicial", horas: 1, categoria: "estruturacao" },
+                    { id: 2, atividade: "Organização", horas: 3, categoria: "estruturacao" },
+                    { id: 3, atividade: "Criação Post A", horas: 3.83, categoria: "conteudo" },
+                    { id: 4, atividade: "Estratégia comercial", horas: 2.83, categoria: "vendas" }
+                ];
+            }
+            atualizarTodoDashboard();
+        }
+
+        function salvarDados() {
+            localStorage.setItem('dashboardSXSW', JSON.stringify(dashboardData));
+            console.log('💾 Dados salvos');
+        }
+
+        // Modais
+        function abrirModal(tipo, dados = null) {
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            
+            modal.dataset.tipo = tipo;
+            if (dados) modal.dataset.id = dados.id;
+            
+            if (tipo === 'projeto') {
+                title.textContent = dados ? 'Editar Projeto' : 'Adicionar Projeto';
+                body.innerHTML = `
+                    <div class="modal-form-group">
+                        <label class="modal-label">Nome do Projeto *</label>
+                        <input type="text" class="modal-input" id="inputNome" value="${dados?.nome || ''}" required>
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Valor (R$)</label>
+                        <input type="number" class="modal-input" id="inputValor" value="${dados?.valor || ''}" step="1000">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Status</label>
+                        <select class="modal-select" id="inputStatus">
+                            <option value="negociacao" ${dados?.status === 'negociacao' ? 'selected' : ''}>Em Negociação</option>
+                            <option value="fechado" ${dados?.status === 'fechado' ? 'selected' : ''}>✅ Fechado</option>
+                        </select>
+                    </div>
+                `;
+            } else if (tipo === 'hora') {
+                title.textContent = 'Adicionar Atividade';
+                body.innerHTML = `
+                    <div class="modal-form-group">
+                        <label class="modal-label">Atividade *</label>
+                        <input type="text" class="modal-input" id="inputAtividade" placeholder="Ex: Reunião com cliente">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Horas *</label>
+                        <input type="number" class="modal-input" id="inputHoras" step="0.25" min="0.25" placeholder="2.5">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Categoria</label>
+                        <select class="modal-select" id="inputCategoria">
+                            <option value="estruturacao">📋 Estruturação</option>
+                            <option value="conteudo">🎨 Conteúdo</option>
+                            <option value="vendas">💰 Vendas</option>
+                        </select>
+                    </div>
+                `;
+            } else if (tipo === 'lead') {
+                title.textContent = 'Adicionar Lead';
+                body.innerHTML = `
+                    <div class="modal-form-group">
+                        <label class="modal-label">Nome *</label>
+                        <input type="text" class="modal-input" id="inputNome">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Empresa</label>
+                        <input type="text" class="modal-input" id="inputEmpresa">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Contato</label>
+                        <input type="email" class="modal-input" id="inputContato">
+                    </div>
+                `;
+            } else if (tipo === 'pack') {
+                title.textContent = 'Adicionar Pack Vendido';
+                body.innerHTML = `
+                    <div class="modal-form-group">
+                        <label class="modal-label">Cliente *</label>
+                        <input type="text" class="modal-input" id="inputCliente">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Pack</label>
+                        <select class="modal-select" id="inputPack">
+                            <option value="Cobertura Básica">Cobertura Básica</option>
+                            <option value="Cobertura Completa">Cobertura Completa</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Personalizado">Personalizado</option>
+                        </select>
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Valor (R$)</label>
+                        <input type="number" class="modal-input" id="inputValor" step="1000">
+                    </div>
+                `;
+            }
+            
+            
+            } else if (tipo === 'linkedin') {
+                title.textContent = 'Adicionar Post LinkedIn';
+                body.innerHTML = `
+                    <div class="modal-form-group">
+                        <label class="modal-label">Título do Post *</label>
+                        <input type="text" class="modal-input" id="inputTitulo" placeholder="Ex: Post A - Speakers">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Data</label>
+                        <input type="date" class="modal-input" id="inputData" value="${new Date().toISOString().split('T')[0]}">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Engajamentos</label>
+                        <input type="number" class="modal-input" id="inputEngajamentos" placeholder="Ex: 234">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Alcance</label>
+                        <input type="number" class="modal-input" id="inputAlcance" placeholder="Ex: 5600">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Link do Post</label>
+                        <input type="url" class="modal-input" id="inputLink" placeholder="https://linkedin.com/...">
+                    </div>
+                `;
+            } else if (tipo === 'instagram') {
+                title.textContent = 'Adicionar Post Instagram';
+                body.innerHTML = `
+                    <div class="modal-form-group">
+                        <label class="modal-label">Título do Post *</label>
+                        <input type="text" class="modal-input" id="inputTitulo" placeholder="Ex: Repost A">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Data</label>
+                        <input type="date" class="modal-input" id="inputData" value="${new Date().toISOString().split('T')[0]}">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Engajamentos (Likes + Comentários)</label>
+                        <input type="number" class="modal-input" id="inputEngajamentos" placeholder="Ex: 456">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Alcance</label>
+                        <input type="number" class="modal-input" id="inputAlcance" placeholder="Ex: 8900">
+                    </div>
+                    <div class="modal-form-group">
+                        <label class="modal-label">Link do Post</label>
+                        <input type="url" class="modal-input" id="inputLink" placeholder="https://instagram.com/...">
+                    </div>
+                `;
+            modal.classList.add('show');
+        }
+
+        function fecharModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function fecharModalClick(event) {
+            if (event.target.id === 'modalOverlay') {
+                fecharModal();
+            }
+        }
+
+        function salvarModal() {
+            const modal = document.getElementById('modalOverlay');
+            const tipo = modal.dataset.tipo;
+            const id = modal.dataset.id ? parseInt(modal.dataset.id) : null;
+            
+            const dados = {};
+            modal.querySelectorAll('.modal-input, .modal-select').forEach(input => {
+                const key = input.id.replace('input', '').toLowerCase();
+                dados[key] = input.value;
+            });
+            
+            if (tipo === 'projeto') {
+                if (!dados.nome) {
+                    alert('❌ Nome é obrigatório!');
+                    return;
+                }
+                if (id) editarProjeto(id, dados);
+                else adicionarProjeto(dados);
+            } else if (tipo === 'hora') {
+                if (!dados.atividade || !dados.horas) {
+                    alert('❌ Preencha todos os campos obrigatórios!');
+                    return;
+                }
+                adicionarHora(dados);
+            } else if (tipo === 'lead') {
+                if (!dados.nome) {
+                    alert('❌ Nome é obrigatório!');
+                    return;
+                }
+                adicionarLead(dados);
+            } else if (tipo === 'pack') {
+                if (!dados.cliente) {
+                    alert('❌ Cliente é obrigatório!');
+                    return;
+                }
+                adicionarPack(dados);
+            }
+            
+            
+            } else if (tipo === 'linkedin') {
+                if (!dados.titulo) {
+                    alert('❌ Título é obrigatório!');
+                    return;
+                }
+                adicionarLinkedin(dados);
+            } else if (tipo === 'instagram') {
+                if (!dados.titulo) {
+                    alert('❌ Título é obrigatório!');
+                    return;
+                }
+                adicionarInstagram(dados);
+            fecharModal();
+        }
+
+        // CRUD - Projetos
+        function adicionarProjeto(dados) {
+            dashboardData.projetos.push({
+                id: Date.now(),
+                nome: dados.nome,
+                valor: parseFloat(dados.valor) || 0,
+                status: dados.status || 'negociacao',
+                data: new Date().toISOString().split('T')[0]
+            });
+            salvarDados();
+            atualizarMetaPrincipal();
+        }
+
+        function deletarProjeto(id) {
+            if (confirm('❌ Deletar este projeto?')) {
+                dashboardData.projetos = dashboardData.projetos.filter(p => p.id !== id);
+                salvarDados();
+                atualizarMetaPrincipal();
+            }
+        }
+
+        function atualizarMetaPrincipal() {
+            const fechados = dashboardData.projetos.filter(p => p.status === 'fechado').length;
+            const metaEl = document.querySelector('.metric-value');
+            if (metaEl && metaEl.textContent.includes('/2')) {
+                metaEl.textContent = `${fechados}/2`;
+            }
+            renderizarListaProjetos();
+        }
+
+        function renderizarListaProjetos() {
+            const container = document.getElementById('listaProjetos');
+            if (!container) return;
+            
+            if (dashboardData.projetos.length === 0) {
+                container.innerHTML = '<p style="color: #999; font-size: 0.85rem; margin-top: 8px;">Clique em + para adicionar projeto</p>';
+                return;
+            }
+            
+            container.innerHTML = dashboardData.projetos.map(p => `
+                <div class="item-card">
+                    <div class="item-info">
+                        <div class="item-title">${p.status === 'fechado' ? '✅' : '🔄'} ${p.nome}</div>
+                        <div class="item-details">R$ ${p.valor.toLocaleString('pt-BR')} • ${p.status === 'fechado' ? 'Fechado' : 'Em negociação'}</div>
+                    </div>
+                    <button class="btn-delete" onclick="deletarProjeto(${p.id})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        // CRUD - Horas
+        function adicionarHora(dados) {
+            dashboardData.horas.push({
+                id: Date.now(),
+                atividade: dados.atividade,
+                horas: parseFloat(dados.horas),
+                categoria: dados.categoria || 'conteudo',
+                data: new Date().toISOString().split('T')[0]
+            });
+            salvarDados();
+            atualizarHoras();
+        }
+
+        function deletarHora(id) {
+            if (confirm('❌ Deletar esta atividade?')) {
+                dashboardData.horas = dashboardData.horas.filter(h => h.id !== id);
+                salvarDados();
+                atualizarHoras();
+            }
+        }
+
+        function atualizarHoras() {
+            const total = dashboardData.horas.reduce((sum, h) => sum + h.horas, 0);
+            renderizarDetalhamentoHoras();
+        }
+
+        function renderizarDetalhamentoHoras() {
+            const container = document.getElementById('detalhamentoHoras');
+            if (!container) return;
+            
+            const cores = {
+                estruturacao: '#2196f3',
+                conteudo: '#9c27b0',
+                vendas: '#ff9800'
+            };
+            
+            const total = dashboardData.horas.reduce((s, h) => s + h.horas, 0);
+            
+            container.innerHTML = `
+                <div style="font-weight: 700; color: #585852; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>📋 Horas utilizadas por atividade</span>
+                    <button class="btn-add" onclick="abrirModal('hora')">+</button>
+                </div>
+                <div style="display: grid; gap: 8px;">
+                    ${dashboardData.horas.map(h => `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: white; border-radius: 8px; border-left: 3px solid ${cores[h.categoria]};">
+                            <span style="font-size: 0.9rem;">${h.atividade}</span>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-weight: 700; color: ${cores[h.categoria]};">${h.horas}h</span>
+                                <button class="btn-delete" onclick="deletarHora(${h.id})" style="font-size: 0.7rem; padding: 2px 6px;">🗑️</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f5f5f5; border-radius: 8px; border-top: 2px solid #e0e0e0; margin-top: 4px;">
+                        <span style="font-weight: 700; color: #585852;">Total utilizado</span>
+                        <span style="font-weight: 800; color: #fdb913; font-size: 1.05rem;">${total.toFixed(1)}h / 16h</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // CRUD - Leads
+        function adicionarLead(dados) {
+            dashboardData.leads.push({
+                id: Date.now(),
+                nome: dados.nome,
+                empresa: dados.empresa || '',
+                contato: dados.contato || '',
+                data: new Date().toISOString().split('T')[0]
+            });
+            salvarDados();
+            atualizarLeads();
+        }
+
+        function deletarLead(id) {
+            if (confirm('❌ Deletar este lead?')) {
+                dashboardData.leads = dashboardData.leads.filter(l => l.id !== id);
+                salvarDados();
+                atualizarLeads();
+            }
+        }
+
+        function atualizarLeads() {
+            const container = document.getElementById('listaLeads');
+            if (!container) return;
+            
+            const countEl = document.getElementById('countLeads');
+            if (countEl) countEl.textContent = dashboardData.leads.length;
+            
+            if (dashboardData.leads.length === 0) {
+                container.innerHTML = '<p style="color: #999; font-size: 0.85rem;">Clique em + para adicionar lead</p>';
+                return;
+            }
+            
+            container.innerHTML = dashboardData.leads.map(l => `
+                <div class="item-card">
+                    <div class="item-info">
+                        <div class="item-title">👤 ${l.nome}</div>
+                        <div class="item-details">${l.empresa || 'Sem empresa'} ${l.contato ? '• ' + l.contato : ''}</div>
+                    </div>
+                    <button class="btn-delete" onclick="deletarLead(${l.id})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        // CRUD - Packs
+        function adicionarPack(dados) {
+            dashboardData.packs.push({
+                id: Date.now(),
+                cliente: dados.cliente,
+                pack: dados.pack || 'Pack Básico',
+                valor: parseFloat(dados.valor) || 0,
+                data: new Date().toISOString().split('T')[0]
+            });
+            salvarDados();
+            atualizarPacks();
+        }
+
+        function deletarPack(id) {
+            if (confirm('❌ Deletar este pack?')) {
+                dashboardData.packs = dashboardData.packs.filter(p => p.id !== id);
+                salvarDados();
+                atualizarPacks();
+            }
+        }
+
+        function atualizarPacks() {
+            const container = document.getElementById('listaPacks');
+            const countEl = document.getElementById('countPacks');
+            
+            if (countEl) countEl.textContent = dashboardData.packs.length;
+            if (!container) return;
+            
+            if (dashboardData.packs.length === 0) {
+                container.innerHTML = '<p style="color: #999; font-size: 0.85rem;">Clique em + para adicionar pack</p>';
+                return;
+            }
+            
+            container.innerHTML = dashboardData.packs.map(p => `
+                <div class="item-card">
+                    <div class="item-info">
+                        <div class="item-title">📦 ${p.pack}</div>
+                        <div class="item-details">${p.cliente} • R$ ${p.valor.toLocaleString('pt-BR')}</div>
+                    </div>
+                    <button class="btn-delete" onclick="deletarPack(${p.id})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        
+        // CRUD - LinkedIn
+        function adicionarLinkedin(dados) {
+            dashboardData.linkedinPosts.push({
+                id: Date.now(),
+                titulo: dados.titulo,
+                data: dados.data || new Date().toISOString().split('T')[0],
+                engajamentos: parseInt(dados.engajamentos) || 0,
+                alcance: parseInt(dados.alcance) || 0,
+                link: dados.link || ''
+            });
+            salvarDados();
+            atualizarLinkedin();
+        }
+
+        function deletarLinkedin(id) {
+            if (confirm('❌ Deletar este post?')) {
+                dashboardData.linkedinPosts = dashboardData.linkedinPosts.filter(p => p.id !== id);
+                salvarDados();
+                atualizarLinkedin();
+            }
+        }
+
+        function atualizarLinkedin() {
+            const total = dashboardData.linkedinPosts.length;
+            const totalEng = dashboardData.linkedinPosts.reduce((sum, p) => sum + p.engajamentos, 0);
+            const totalAlc = dashboardData.linkedinPosts.reduce((sum, p) => sum + p.alcance, 0);
+            
+            // Atualizar contadores
+            const postsEl = document.querySelector('#linkedinPosts');
+            const engEl = document.querySelector('#linkedinEngajamentos');
+            const alcEl = document.querySelector('#linkedinAlcance');
+            
+            if (postsEl) postsEl.textContent = total;
+            if (engEl) engEl.textContent = totalEng.toLocaleString('pt-BR');
+            if (alcEl) alcEl.textContent = totalAlc.toLocaleString('pt-BR');
+            
+            // Calcular taxa de engajamento
+            const taxa = totalAlc > 0 ? ((totalEng / totalAlc) * 100).toFixed(1) : 0;
+            const taxaEl = document.querySelector('#linkedinTaxa');
+            if (taxaEl) taxaEl.textContent = taxa + '%';
+        }
+
+        // CRUD - Instagram
+        function adicionarInstagram(dados) {
+            dashboardData.instagramPosts.push({
+                id: Date.now(),
+                titulo: dados.titulo,
+                data: dados.data || new Date().toISOString().split('T')[0],
+                engajamentos: parseInt(dados.engajamentos) || 0,
+                alcance: parseInt(dados.alcance) || 0,
+                link: dados.link || ''
+            });
+            salvarDados();
+            atualizarInstagram();
+        }
+
+        function deletarInstagram(id) {
+            if (confirm('❌ Deletar este post?')) {
+                dashboardData.instagramPosts = dashboardData.instagramPosts.filter(p => p.id !== id);
+                salvarDados();
+                atualizarInstagram();
+            }
+        }
+
+        function atualizarInstagram() {
+            const total = dashboardData.instagramPosts.length;
+            const totalEng = dashboardData.instagramPosts.reduce((sum, p) => sum + p.engajamentos, 0);
+            const totalAlc = dashboardData.instagramPosts.reduce((sum, p) => sum + p.alcance, 0);
+            
+            // Atualizar contadores
+            const postsEl = document.querySelector('#instagramPosts');
+            const engEl = document.querySelector('#instagramEngajamentos');
+            const alcEl = document.querySelector('#instagramAlcance');
+            
+            if (postsEl) postsEl.textContent = total;
+            if (engEl) engEl.textContent = totalEng.toLocaleString('pt-BR');
+            if (alcEl) alcEl.textContent = totalAlc.toLocaleString('pt-BR');
+            
+            // Calcular taxa de engajamento
+            const taxa = totalAlc > 0 ? ((totalEng / totalAlc) * 100).toFixed(1) : 0;
+            const taxaEl = document.querySelector('#instagramTaxa');
+            if (taxaEl) taxaEl.textContent = taxa + '%';
+        }
+
+        // Exportar/Importar
+        function exportarDados() {
+            const dataStr = JSON.stringify(dashboardData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `dashboard-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            alert('✅ Backup baixado!');
+        }
+
+        function importarDados() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        dashboardData = JSON.parse(event.target.result);
+                        salvarDados();
+                        atualizarTodoDashboard();
+                        alert('✅ Dados importados!');
+                    } catch (error) {
+                        alert('❌ Erro: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Atualizar tudo
+        function atualizarTodoDashboard() {
+            atualizarMetaPrincipal();
+            atualizarLeads();
+            atualizarPacks();
+            atualizarHoras();
+        
+            atualizarLinkedin();
+            atualizarInstagram();}
+
+
+        const categoryColors = {
+            estruturacao: '#2196f3',
+            conteudo: '#9c27b0',
+            vendas: '#ff9800',
+            critico: '#f44336'
+        };
+
+        const categoryNames = {
+            estruturacao: 'Estruturação',
+            conteudo: 'Conteúdo',
+            vendas: 'Vendas',
+            critico: 'Crítico'
+        };
+
+        function switchTab(tabName) {
+            // Remove active de todas as tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Adiciona active na tab clicada
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Calcula dias restantes automaticamente
+        function calcularDias() {
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+
+            const deadlineFechamento = new Date(2026, 1, 28); // 28 fev 2026
+            const deadlineEvento = new Date(2026, 2, 12);     // 12 mar 2026
+
+            const msFechamento = deadlineFechamento - hoje;
+            const msEvento = deadlineEvento - hoje;
+
+            const diasFechamento = Math.max(0, Math.ceil(msFechamento / (1000 * 60 * 60 * 24)));
+            const diasEvento = Math.max(0, Math.ceil(msEvento / (1000 * 60 * 60 * 24)));
+
+            const fmt = (d) => d === 0 ? 'Hoje!' : d + (d === 1 ? ' dia' : ' dias');
+
+            // Cards
+            const elFech = document.getElementById('diasFechamento');
+            const elEv = document.getElementById('diasEvento');
+            if (elFech) elFech.textContent = fmt(diasFechamento);
+            if (elEv) elEv.textContent = fmt(diasEvento);
+
+            // Alert
+            const elFechAlert = document.getElementById('diasFechamentoAlert');
+            const elEvAlert = document.getElementById('diasEventoAlert');
+            if (elFechAlert) elFechAlert.textContent = fmt(diasFechamento);
+            if (elEvAlert) elEvAlert.textContent = fmt(diasEvento) + ' até o evento';
+        }
+
+        calcularDias();
+
+        // Marca o dia de hoje no calendário automaticamente
+        function marcarHoje() {
+            const hoje = new Date();
+            // Só aplica se estivermos em fevereiro de 2026
+            if (hoje.getFullYear() !== 2026 || hoje.getMonth() !== 1) return;
+
+            const diaHoje = hoje.getDate();
+            const badge = document.getElementById('hojeBadge');
+            if (badge) badge.textContent = 'Hoje (' + diaHoje + ')';
+
+            document.querySelectorAll('.cal-day').forEach(el => {
+                const dia = parseInt(el.dataset.day);
+                if (dia === diaHoje) {
+                    // Não sobrescreve dias já marcados como concluídos (verde)
+                    const bgAtual = el.style.background;
+                    if (!bgAtual.includes('c8e6c9')) {
+                        el.style.outline = '3px solid #585852';
+                        el.style.outlineOffset = '-2px';
+                        el.style.borderRadius = '8px';
+                        // Adiciona bolinha de "hoje" no canto
+                        if (!el.querySelector('.hoje-badge')) {
+                            const span = document.createElement('span');
+                            span.className = 'hoje-badge';
+                            span.style.cssText = 'display:block; font-size:0.6rem; font-weight:800; color:#585852; letter-spacing:0.3px; margin-top:2px;';
+                            span.textContent = '● hoje';
+                            el.appendChild(span);
+                        }
+                    }
+                }
+            });
+        }
+
+        marcarHoje();
+
+        // Marca dias como completos (verde) quando todas as tarefas estão done: true
+        function marcarDiasCompletos() {
+            Object.keys(taskData).forEach(dia => {
+                const tasks = taskData[dia].tasks;
+                const todasCompletas = tasks.every(task => task.done === true);
+                
+                if (todasCompletas && tasks.length > 0) {
+                    const diaEl = document.querySelector(`[data-day="${dia}"]`);
+                    if (diaEl && !diaEl.style.background.includes('c8e6c9')) {
+                        // Aplicar estilo verde completo
+                        diaEl.style.background = '#c8e6c9';
+                        diaEl.style.borderColor = '#4caf50';
+                        
+                        // Atualizar número do dia
+                        const numEl = diaEl.querySelector('.day-number');
+                        if (numEl && !numEl.textContent.includes('✓')) {
+                            numEl.style.color = '#2e7d32';
+                            numEl.textContent = dia + ' ✓';
+                        }
+                        
+                        // Atualizar cor dos dots
+                        const dots = diaEl.querySelectorAll('.task-dot');
+                        dots.forEach(dot => {
+                            dot.style.background = '#4caf50';
+                        });
+                    }
+                }
+            });
+        }
+
+        marcarDiasCompletos();
+
+        function toggleDetalhamento() {
+            const el = document.getElementById('detalhamentoHoras');
+            const btn = el.previousElementSibling;
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                btn.style.background = '#fdb913';
+                btn.style.color = 'white';
+                btn.textContent = '✕ Fechar detalhamento';
+            } else {
+                el.style.display = 'none';
+                btn.style.background = 'white';
+                btn.style.color = '#585852';
+                btn.textContent = '🕐 Ver detalhamento de horas';
+            }
+        }
+
+                function copiarTexto(id) {
+            const el = document.getElementById(id);
+            if (!el) {
+                mostrarToast('❌ Erro: elemento não encontrado', '#f44336');
+                return;
+            }
+            
+            const texto = el.value;
+            
+            // Tentar método moderno primeiro
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(() => {
+                    mostrarToast('✅ Legenda copiada com sucesso!', '#4caf50');
+                }).catch(() => {
+                    // Se falhar, usar método antigo
+                    copiarTextoFallback(el, texto);
+                });
+            } else {
+                // Usar método antigo diretamente
+                copiarTextoFallback(el, texto);
+            }
+        }
+        
+        function copiarTextoFallback(el, texto) {
+            // Criar elemento temporário
+            const temp = document.createElement('textarea');
+            temp.value = texto;
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, 99999);
+            
+            try {
+                const success = document.execCommand('copy');
+                if (success) {
+                    mostrarToast('✅ Legenda copiada com sucesso!', '#4caf50');
+                } else {
+                    mostrarToast('❌ Erro ao copiar. Tente selecionar manualmente.', '#f44336');
+                }
+            } catch (err) {
+                mostrarToast('❌ Erro ao copiar: ' + err, '#f44336');
+            }
+            
+            document.body.removeChild(temp);
+        }
+        
+        function mostrarToast(mensagem, cor) {
+            const toast = document.getElementById('toast');
+            const span = toast.querySelector('span:last-child');
+            span.textContent = mensagem;
+            toast.style.background = cor;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copiado! ✅');
+            });
+        }
+
+        function showTasks(day) {
+            const dayData = taskData[day];
+            const detailsDiv = document.getElementById('taskDetailsTop');
+            
+            if (dayData) {
+                let html = `
+                    <h3 style="margin-bottom: 16px;">📅 Dia ${day} de Fevereiro 2026</h3>
+                    <div style="display: grid; gap: 12px;">
+                `;
+                
+                dayData.tasks.forEach((task, index) => {
+                    const color = categoryColors[task.category];
+                    const checkIcon = task.done ? '✓' : '';
+                    const checkedStyle = task.done ? 'text-decoration: line-through; opacity: 0.6;' : '';
+                    
+                    html += `
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: white; border-left: 4px solid ${color}; border-radius: 4px;">
+                            <div style="width: 24px; height: 24px; border: 2px solid ${color}; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: ${color};">
+                                ${checkIcon}
+                            </div>
+                            <div style="flex: 1; ${checkedStyle}">
+                                ${task.text}
+                            </div>
+                            <span style="font-size: 0.85rem; color: ${color}; font-weight: 600;">
+                                ${categoryNames[task.category]}
+                            </span>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                detailsDiv.innerHTML = html;
+                detailsDiv.classList.add('show');
+            } else {
+                detailsDiv.innerHTML = '';
+                detailsDiv.classList.remove('show');
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copiado! ✅');
+            });
+        }
+
+        // Documentos
+        const documents = {
+            'resumo': {
+                title: '📋 Resumo da Reunião - SXSW 2026',
+                content: `
+                    <h4>Restrições Legais e de Marca</h4>
+                    <p><strong style="color: #f44336;">CRÍTICO:</strong> Não podem usar o logo da SXSW em materiais promocionais. Permitido escrever "South by Southwest" ou "SXSW" por extenso.</p>
+                    
+                    <h4>Contexto do SXSW 2026</h4>
+                    <ul>
+                        <li>Grande auditório foi demolido/fechado (sediava o evento há 50 anos)</li>
+                        <li>Clima político tenso devido à política do Trump</li>
+                        <li>Evento mais descentralizado</li>
+                        <li>Brasileiros continuam sendo a maior delegação estrangeira</li>
+                        <li>Slogan: "South by Weird"</li>
+                    </ul>
+                    
+                    <h4>Serviços e Produtos</h4>
+                    <p><strong>Pacotes:</strong> Foto e vídeo, Só foto, Só vídeo - Preços mais acessíveis que ano passado</p>
+                    <p><strong>Projetos Personalizados:</strong> Billboard, Som Livre, eventos customizados</p>
+                    
+                    <h4>Equipe Confirmada</h4>
+                    <ul>
+                        <li>Tati - cobertura (3 anos de experiência)</li>
+                        <li>Henrique - foto/vídeo</li>
+                        <li>Chico - após Chicago</li>
+                        <li>Fran - coordenação</li>
+                        <li>Denis - produção</li>
+                        <li>Ju - vendas e gestão</li>
+                    </ul>
+                    
+                    <h4>Estratégia de Comunicação</h4>
+                    <p><strong style="color: #fdb913;">LinkedIn = PRIORIDADE ALTA</strong> - Principal canal para decisão de compra</p>
+                    <p>Instagram: Repostagem e presença, menos foco em vendas diretas</p>
+                    
+                    <h4>Casa São Paulo</h4>
+                    <p>MAIOR polo de ativação do SXSW (mais até que marcas oficiais). 4 arenas simultâneas de palestras. Oportunidade estratégica para Proimagem.</p>
+                    
+                    <h4>Cronograma Crítico</h4>
+                    <p><strong style="color: #f44336;">Fechar 1-2 grandes projetos até final de fevereiro</strong></p>
+                    <p>Evento: 12-18 de março de 2026</p>
+                `
+            },
+            'dos-donts': {
+                title: '✅ Do\'s and Don\'ts',
+                content: `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4 style="color: #4caf50;">✅ SEMPRE FAZER</h4>
+                            <ul>
+                                <li>Escrever "SXSW" ou "South by Southwest" por extenso</li>
+                                <li>Focar em LinkedIn como canal principal</li>
+                                <li>Usar perfil pessoal da Ju + página do grupo</li>
+                                <li>Criar posts que elevem o Brasil e brasileiros</li>
+                                <li>Adaptar linguagem ao "nerd corporativo"</li>
+                                <li>Mencionar Casa São Paulo</li>
+                                <li>Variar textos para mesma arte</li>
+                                <li>Celebrar clientes que fecharem</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #f44336;">❌ NUNCA FAZER</h4>
+                            <ul>
+                                <li><strong>Usar o logo da SXSW</strong></li>
+                                <li>Dar impressão de ser fornecedor oficial</li>
+                                <li>Formato muito institucional/propagandístico</li>
+                                <li>Focar vendas no Instagram</li>
+                                <li>Deixar Instagram parado</li>
+                                <li>Usar materiais datados</li>
+                                <li>Fazer apresentações muito robustas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 20px;">Princípios Norteadores</h4>
+                    <ul>
+                        <li><strong>Autenticidade > Perfeição</strong> - Fevereiro é o mês decisivo</li>
+                        <li><strong>Pessoas > Propaganda</strong> - Público se conecta com histórias reais</li>
+                        <li><strong>LinkedIn > Instagram</strong> - Para este público, LinkedIn é conversão</li>
+                        <li><strong>Clareza > Volume</strong> - Mensagem clara funciona melhor</li>
+                    </ul>
+                `
+            },
+            'insights': {
+                title: '💡 Insights Estratégicos',
+                content: `
+                    <h4>Posicionamento Estratégico</h4>
+                    <p>Proimagem não é fornecedor oficial, mas tem experiência consolidada (3 anos consecutivos), clientes satisfeitos e conhecimento profundo do ecossistema SXSW. <strong>Isso é diferencial competitivo real.</strong></p>
+                    
+                    <h4>Janela de Oportunidade: Fevereiro</h4>
+                    <p style="background: #fff3cd; padding: 12px; border-radius: 6px; border-left: 4px solid #fdb913;">
+                        Todo mundo compra passagem/ingresso antes, mas serviços depois. <strong>Fevereiro é o mês de decisão para serviços. É AGORA.</strong>
+                    </p>
+                    
+                    <h4>Persona Refinada: "Nerd Corporativo"</h4>
+                    <ul>
+                        <li>Gosta de dados e inovação</li>
+                        <li>Valoriza posicionamento intelectual</li>
+                        <li>Mas é pragmático em negócios</li>
+                        <li>Consome conteúdo no LinkedIn durante trabalho</li>
+                    </ul>
+                    
+                    <h4>Casa São Paulo = Hub de Oportunidades</h4>
+                    <p>É onde acontece o networking brasileiro. Proimagem tem histórico lá. Oportunidade de conteúdo: "onde os brasileiros se encontram, a Proimagem está".</p>
+                    
+                    <h4>Principais Alavancas de Crescimento</h4>
+                    <ol>
+                        <li><strong>Autoridade:</strong> Ser a voz que educa brasileiros sobre SXSW</li>
+                        <li><strong>Social Proof:</strong> CLB, Michel, Mol validam</li>
+                        <li><strong>Urgência Real:</strong> Limite de equipe e datas</li>
+                        <li><strong>Casa São Paulo:</strong> Associar como "quem está lá"</li>
+                        <li><strong>Ju como Influenciadora:</strong> Ativar o network dela</li>
+                    </ol>
+                    
+                    <h4>Mensagem Core</h4>
+                    <p style="background: #e3f2fd; padding: 16px; border-radius: 6px; font-style: italic;">
+                        "A Proimagem não vende 'fotografia e vídeo'. Vende tranquilidade de ter registro profissional do maior evento de inovação do mundo, feito por quem já sabe como funciona."
+                    </p>
+                `
+            },
+            'cronograma': {
+                title: '📅 Cronograma e Próximos Passos',
+                content: `
+                    <h4 style="color: #f44336;">⚠️ Timeline Crítica</h4>
+                    <ul>
+                        <li>13 de fevereiro (hoje): início</li>
+                        <li>28 de fevereiro: prazo de conversão grandes projetos</li>
+                        <li>12-18 de março: evento SXSW 2026</li>
+                        <li><strong>= 15 dias para fazer acontecer</strong></li>
+                    </ul>
+                    
+                    <h4>Semana 1 (13-19 fev): Estruturação + Primeiros Conteúdos</h4>
+                    <ul>
+                        <li>Receber materiais da Ju</li>
+                        <li>Entrar nos grupos do SXSW</li>
+                        <li>Pesquisa de identidade visual SXSW 2026</li>
+                        <li>Criar estratégia de conteúdo</li>
+                        <li>Calendário de posts</li>
+                        <li>Toolkit visual</li>
+                    </ul>
+                    
+                    <h4>Semana 2 (20-26 fev): Intensificação + Conversão</h4>
+                    <ul>
+                        <li>Posts diários no LinkedIn</li>
+                        <li>Repostagens no Instagram</li>
+                        <li>Depoimentos da equipe</li>
+                        <li>Guia Casa São Paulo</li>
+                        <li>Prospecção ativa</li>
+                    </ul>
+                    
+                    <h4>Última Semana (27-28 fev): Fechamento</h4>
+                    <ul>
+                        <li>Push final de vendas</li>
+                        <li>Última chamada (vagas esgotando)</li>
+                        <li>Facilitar fechamento</li>
+                    </ul>
+                    
+                    <h4>KPIs de Sucesso</h4>
+                    <p><strong>Até 28 de fevereiro:</strong></p>
+                    <ul>
+                        <li>Fechar 1-2 grandes projetos personalizados</li>
+                        <li>Vender packs</li>
+                        <li>Gerar leads qualificados</li>
+                    </ul>
+                `
+            },
+            'proimagem': {
+                title: '🏢 Informações Proimagem',
+                content: `
+                    <h4>Dados Corporativos</h4>
+                    <p><strong>Razão Social:</strong> Proimagem Eventos e Comunicação Ltda</p>
+                    <p><strong>CNPJ:</strong> 13.026.119/0001-85</p>
+                    <p><strong>Fundação:</strong> 12/11/2010 (Empresa tem 15 anos, mas marca tem 35 anos)</p>
+                    <p><strong>Sede:</strong> Av. Campos Elíseos, 810 – Jardim Alvorada, São José dos Campos - SP</p>
+                    
+                    <h4>Estrutura do Grupo</h4>
+                    <ol>
+                        <li><strong>Proimagem Audiovisual:</strong> Vídeos institucionais, publicitários, animação</li>
+                        <li><strong>Proimagem Eventos:</strong> Eventos corporativos presenciais, híbridos, online</li>
+                        <li><strong>Proimagem Comunicação:</strong> Estratégia de comunicação, Design</li>
+                        <li><strong>Profilmes:</strong> Documentários, Ficção</li>
+                    </ol>
+                    
+                    <h4>Valores Declarados</h4>
+                    <ul>
+                        <li>"Pra gente, cliente é parceiro"</li>
+                        <li>"Acredita que criar junto dá mais resultado"</li>
+                        <li>"Liberdade com responsabilidade"</li>
+                        <li>"Olhamos cada projeto com carinho e respeito"</li>
+                    </ul>
+                    
+                    <h4>Atuação Internacional</h4>
+                    <ul>
+                        <li>Portugal</li>
+                        <li>Chicago (EUA)</li>
+                        <li>Londres (UK)</li>
+                        <li>Austin/Texas (EUA - SXSW)</li>
+                    </ul>
+                    
+                    <h4>Avaliação</h4>
+                    <p style="background: #e8f5e9; padding: 12px; border-radius: 6px;">
+                        <strong>⭐⭐⭐⭐⭐ 5.0 de 5 estrelas</strong> no Google (56 avaliações)
+                    </p>
+                    
+                    <h4>Diferenciais Competitivos</h4>
+                    <ol>
+                        <li>Experiência Internacional consolidada</li>
+                        <li>Estrutura Completa (3 frentes integradas)</li>
+                        <li>Proximidade com Ecossistema de Inovação</li>
+                        <li>Flexibilidade de escopo e orçamento</li>
+                        <li>Time multidisciplinar com 3 anos no SXSW</li>
+                        <li>Histórico de 35 anos de mercado</li>
+                    </ol>
+                    
+                    <h4>Proposição de Valor para SXSW 2026</h4>
+                    <p style="background: #fff9e6; padding: 16px; border-radius: 6px; border-left: 4px solid #fdb913; font-style: italic;">
+                        "Há 3 anos levando brasileiros ao SXSW com tranquilidade. Conhecemos cada detalhe: credenciais, Casa São Paulo, melhores horários, onde estar. Você foca no networking, nós garantimos que tudo fique registrado profissionalmente."
+                    </p>
+                `
+            }
+        };
+
+        function showDocument(docId) {
+            const doc = documents[docId];
+            if (doc) {
+                document.getElementById('docTitle').textContent = doc.title;
+                document.getElementById('docContent').innerHTML = doc.content;
+                document.getElementById('documentViewer').style.display = 'block';
+                document.getElementById('documentViewer').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function closeDocument() {
+            document.getElementById('documentViewer').style.display = 'none';
+        }
+    
+        
+        
+        
+
+    
+        
+
+    </script>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span style="font-size: 1.5rem;">✅</span>
+        <span style="font-weight: 600;">Legenda copiada com sucesso!</span>
+    </div>
+
+
+    <!-- Modal Universal -->
+    <div id="modalOverlay" class="modal-overlay" onclick="fecharModalClick(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header" id="modalTitle">Adicionar Item</div>
+            <div id="modalBody">
+                <!-- Conteúdo dinâmico -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+                <button class="btn-save" onclick="salvarModal()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
